@@ -4,10 +4,19 @@ const results=['Около 3 минут на поиск машины при до
 function simulate(){document.querySelector('#result').textContent='Для специалиста: '+results[scenario.selectedIndex]}
 scenario.onchange=simulate;simulate();
 const eventType=document.querySelector('#event');
-function form(){const door=eventType.selectedIndex===0;
+function form(){if(eventType.selectedIndex===2){showFall();return}const door=eventType.selectedIndex===0;
 document.querySelector('#question').innerHTML='<label>'+ (door?'Вы входили или выходили?':'В каком направлении вы ждали автобус?')+' <select id="reply"><option>Выберите ответ</option>'+ (door?'<option>При посадке</option><option>При высадке</option>':'<option>К метро</option><option>От метро</option>')+'<option>Не помню</option></select></label>';
 const reply=document.querySelector('#reply');
 function hint(){document.querySelector('#hint').textContent=reply.selectedIndex===0?'Для пассажира: выберите то, что помните.':reply.selectedIndex===3?'Для пассажира: можно продолжить. Если помните время примерно, укажите интервал — он поможет сузить поиск.':'Для пассажира: ответ «'+reply.value+'» добавлен. '+(door?'Он поможет выбрать фрагмент видео.':'Он поможет выбрать нужную сторону улицы.')};reply.onchange=hint;hint()}
+function showFall(){
+  const box=document.querySelector('#question');
+  const hint=document.querySelector('#hint');
+  box.innerHTML='<label>На каком остановочном пункте вы сели? <input id="boarding" placeholder="Название или ориентир"></label> <button type="button" id="unknown">Не помню</button>';
+  const input=box.querySelector('input');
+  hint.textContent='Можно указать примерное место посадки.';
+  input.oninput=()=>{hint.textContent=input.value.trim()?'Место посадки поможет отобрать рейсы. Видеозапись затем проверят по обстоятельствам падения.':'Можно указать примерное место посадки.'};
+  box.querySelector('button').onclick=()=>{input.value='';hint.textContent='Можно продолжить. Без места посадки специалисту может потребоваться проверить больше рейсов.'};
+}
 eventType.onchange=form;form();
 const bar=document.createElement('div');
 bar.className='toolbar';
