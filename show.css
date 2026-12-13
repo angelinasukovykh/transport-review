@@ -37,3 +37,7 @@ body:has(#title:not([hidden])) .controls { position: relative; }
 }
 #title .overline { color: #a4efb5; }
 @media (max-width: 700px) { #title { grid-template-columns: 1fr; } }
+
+body.cover-open { margin: 0; background: #102e42; }
+body.cover-open main { margin: 0; padding: 0; width: 100%; max-width: none; }
+body.cover-open #title { width: 100%; max-width: none; border-radius: 0; }

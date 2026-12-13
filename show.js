@@ -21,6 +21,7 @@ pages.forEach((p,i)=>by('contents').add(new Option(i===0?'Титульный э�
 let current=0;
 function display(){
   current=Math.max(0,pages.findIndex(p=>'#'+p.id===location.hash));
+  document.body.classList.toggle('cover-open', current === 0);
   pages.forEach((p,i)=>p.hidden=i!==current);
   by('contents').value=pages[current].id;
   by('counter').textContent=(current+1)+' / '+pages.length;
