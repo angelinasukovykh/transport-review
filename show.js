@@ -16,7 +16,20 @@ studies.forEach((paragraph,i)=>{
 });
 review.remove();
 const q=id=>document.getElementById(id);
-title.innerHTML='<div class="covertext"><div class="overline">Магистерская работа · Глава 1</div><h1>Как найти рейс по обращению пассажира?</h1><p>Обзор исследований и модель проверки обращения</p><strong>Суковых Ангелина Ивановна</strong><small>Санкт-Петербург · 2026</small><a class="start" href="#outline">К содержанию →</a></div><svg class="mapart" viewBox="0 0 480 520" role="img" aria-label="Схема поиска автобуса на городской сети"><defs><pattern id="streets" width="68" height="68" patternTransform="rotate(-20)" patternUnits="userSpaceOnUse"><rect x="5" y="5" width="56" height="56" rx="7" fill="#30556a"/></pattern></defs><rect width="480" height="520" fill="url(#streets)"/><path d="M-20 420 Q180 350 210 210 T500 90" stroke="#50879c" stroke-width="36" fill="none"/><path d="M-10 315 H115 L185 245 H300 L385 160 V80" stroke="#ffbd66" stroke-width="10" fill="none"/><g fill="#fff3d9" stroke="#173a50" stroke-width="5"><circle cx="115" cy="315" r="10"/><circle cx="185" cy="245" r="10"/><circle cx="300" cy="245" r="12"/><circle cx="385" cy="160" r="10"/></g><g transform="translate(258 167)"><rect width="82" height="49" rx="12" fill="#ffbd66"/><path d="M12 10h58v19H12z" fill="#173a50"/><circle cx="17" cy="48" r="8"/><circle cx="65" cy="48" r="8"/></g></svg>';
+title.innerHTML='<div class="covertext"><div class="overline">Глава 1 · Обзор литературы</div><h1>Адаптивная форма обращений пассажиров</h1><p>Какие вопросы задать пассажиру, чтобы сократить время проверки обращения?</p><strong>Суковых Ангелина Ивановна</strong><small>Санкт-Петербург · 2026</small><a class="start" href="#outline">Содержание главы →</a></div><div class="prototype"><div class="formhead">Обращение пассажира <small>Демонстрация</small></div><h3>Что произошло?</h3><div class="choices"><button type="button" data-case="0">Зажало дверями</button><button type="button" data-case="1">Автобус проехал мимо</button></div><div id="follow"></div><div class="specialist" aria-live="polite"><small>Карточка специалиста</small><p id="record"></p></div></div>';
+const examples=[
+ {ask:'Вы входили или выходили?',options:['Входила','Выходила'],result:['Посадка · проверить момент закрытия дверей при входе.','Высадка · проверить момент закрытия дверей при выходе.']},
+ {ask:'В какую сторону вы ждали автобус?',options:['К метро','От метро'],result:['К метро · искать машины на стороне остановки по направлению к метро.','От метро · проверить машины, двигавшиеся в обратном направлении.']}
+];
+function setExample(i){
+ const data=examples[i],box=q('follow');
+ title.querySelectorAll('[data-case]').forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+ box.replaceChildren();
+ const heading=document.createElement('h3');heading.textContent=data.ask;box.append(heading);
+ q('record').textContent='Выберите ответ — здесь появится подсказка для проверки.';
+ data.options.forEach((label,j)=>{const button=document.createElement('button');button.textContent=label;button.onclick=()=>{box.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));q('record').textContent=data.result[j];q('record').animate([{opacity:0,transform:'translateY(5px)'},{opacity:1,transform:'none'}],{duration:250})};box.append(button)});
+}
+title.querySelectorAll('[data-case]').forEach((b,i)=>b.onclick=()=>setExample(i));setExample(0);
 const outline=document.createElement('section');outline.id='outline';document.querySelector('main').prepend(outline);
 const chapters=[['s0','Постановка задачи','От письма до видеозаписи'],['review','Обзор литературы','Три подхода и их результаты'],['s2','Исследовательский пробел','Что остаётся выяснить'],['s3','Проверка гипотезы','Три формы подачи'],['case','Интерактивный пример','Измените исходные сведения'],['sources','Литература','Публикации и ссылки']];
 outline.innerHTML='<div class="overline">Глава 1</div><h2>Содержание и структура главы</h2><div class="tiles">'+chapters.map(([id,h,t],i)=>'<a href="#'+id+'"><small>1.'+(i+1)+'</small><strong>'+h+'</strong><span>'+t+' ↗</span></a>').join('')+'</div>';
@@ -66,4 +79,5 @@ document.addEventListener('keydown',e=>{
   if(e.code==='KeyF')fullscreen();
 });
 window.addEventListener('hashchange',display);display();
+
 
